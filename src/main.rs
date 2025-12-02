@@ -3,6 +3,7 @@ mod compressor;
 mod decompressor;
 mod file_handler;
 mod utils;
+mod logger;
 
 #[derive(Parser)]
 #[command(name = "rz_archiver")]
@@ -33,13 +34,18 @@ fn main() {
                 eprintln!("Помилка при архівації: {}", e);
             } else {
                 println!("Файл успішно заархівовано у {}", output);
+                logger::log_action("Архівація", &format!("{} → {}", input, output));
+
             }
+
         }
         Commands::Decompress { input, output } => {
             if let Err(e) = decompressor::decompress_file(input, output) {
                 eprintln!("Помилка при розархівації: {}", e);
             } else {
                 println!("Архів {} успішно розпаковано у {}", input, output);
+                logger::log_action("Розархівація", &format!("{} → {}", input, output));
+
             }
         }
     }
